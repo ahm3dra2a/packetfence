@@ -1,0 +1,18 @@
+.git
+.gitignore
+build/
+dist/
+Dockerfile
+*.md
+*.exe
+*.test
+tmp/
+vendor/
+node_modules
+.idea/
+*.prof
+*.orig
+
+# Go specific
+*.out
+*.test
