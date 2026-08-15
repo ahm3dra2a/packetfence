@@ -27,7 +27,13 @@ darwin:
 	env CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath ${LDFLAGS} ${GCFLAGS} ${ASMFLAGS} -o ${DIR}/chisel-darwin_amd64 .
 
 docker:
-	@docker build .
+	@docker build -t chisel:local .
+
+docker-build:
+	@docker build -t chisel:local .
+
+docker-run:
+	@docker run --rm -it --name chisel -p 9312:9312 chisel:local --help
 
 dep: ## Get the dependencies
 	@go get -u github.com/goreleaser/goreleaser
